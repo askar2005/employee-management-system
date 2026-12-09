@@ -1,0 +1,15 @@
+.git
+.venv
+venv
+__pycache__/
+*.py[cod]
+.pytest_cache/
+tests/
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+.DS_Store
+test_db.py
+README.md

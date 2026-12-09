@@ -1,0 +1,25 @@
+;
+; Archive created at 2026-12-09 12:02:10 UTC
+;     dbname: employee_management_db
+;     TOC Entries: 15
+;     Compression: gzip
+;     Dump Version: 1.16-0
+;     Format: CUSTOM
+;     Integer: 4 bytes
+;     Offset: 8 bytes
+;     Dumped from database version: 19.0
+;     Dumped by pg_dump version: 19.0
+;
+;
+; Selected TOC Entries:
+;
+5108; 0 18447 TABLE DATA public departments postgres
+5112; 0 18474 TABLE DATA public users postgres
+5114; 0 18492 TABLE DATA public employees postgres
+5110; 0 18461 TABLE DATA public projects postgres
+5116; 0 18527 TABLE DATA public employee_projects postgres
+5123; 0 0 SEQUENCE SET public departments_id_seq postgres
+5124; 0 0 SEQUENCE SET public employee_projects_id_seq postgres
+5125; 0 0 SEQUENCE SET public employees_id_seq postgres
+5126; 0 0 SEQUENCE SET public projects_id_seq postgres
+5127; 0 0 SEQUENCE SET public users_id_seq postgres

@@ -1,0 +1,40 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: ${DOCKER_DATABASE_URL}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - employee_management_network
+
+  db:
+    image: postgres:19
+    environment:
+      POSTGRES_DB: "${DB_NAME:?Set DB_NAME in the root .env}"
+      POSTGRES_USER: "${DB_USER:?Set DB_USER in the root .env}"
+      POSTGRES_PASSWORD: "${DB_PASSWORD:?Set DB_PASSWORD in the root .env}"
+    ports:
+      - "${DB_HOST_PORT:-5434}:5432"
+    volumes:
+      - employee_management_pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks:
+      - employee_management_network
+
+volumes:
+  employee_management_pgdata:
+
+networks:
+  employee_management_network:
+    driver: bridge
